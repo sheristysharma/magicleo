@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Thank You — Magic Leo Meditation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #C9A74D;
+    --gold-light: #F0D080;
+    --gold-dark: #8B6914;
+    --deep: #050A14;
+    --dark: #0A1020;
+    --mid: #0F1830;
+    --accent: #4A90C4;
+    --white: #F5F0E8;
+    --muted: #C8C0B0;
+    --wa-green: #25D366;
+    --wa-dark: #128C7E;
+    --zoom-blue: #0B5CFF;
+    --zoom-light: #4A8FFF;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--deep);
+    color: var(--white);
+    font-family: 'Lato', sans-serif;
+    overflow-x: hidden;
+    min-height: 100vh;
+  }
+
+  /* ---- STARFIELD BACKGROUND ---- */
+  .starfield {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 0;
+  }
+  .star {
+    position: absolute;
+    border-radius: 50%;
+    background: var(--white);
+    animation: twinkle var(--dur, 3s) ease-in-out infinite var(--delay, 0s);
+  }
+  @keyframes twinkle {
+    0%, 100% { opacity: 0.1; transform: scale(1); }
+    50% { opacity: 0.8; transform: scale(1.3); }
+  }
+
+  /* ---- GOLDEN GLOW ORB ---- */
+  .glow-orb {
+    position: fixed;
+    top: -180px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 700px;
+    height: 700px;
+    background: radial-gradient(circle, rgba(201,167,77,0.18) 0%, rgba(201,167,77,0.06) 40%, transparent 70%);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 0;
+    animation: pulse-orb 6s ease-in-out infinite;
+  }
+  @keyframes pulse-orb {
+    0%, 100% { transform: translateX(-50%) scale(1); opacity: 1; }
+    50% { transform: translateX(-50%) scale(1.12); opacity: 0.7; }
+  }
+
+  /* ---- MAIN WRAPPER ---- */
+  .page {
+    position: relative;
+    z-index: 1;
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 60px 24px 80px;
+    text-align: center;
+  }
+
+  /* ---- CHECK ANIMATION ---- */
+  .checkmark-wrap {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 36px;
+    width: 96px;
+    height: 96px;
+    border-radius: 50%;
+    border: 2px solid var(--gold);
+    background: rgba(201,167,77,0.08);
+    animation: fadein 0.8s ease forwards;
+    position: relative;
+  }
+  .checkmark-wrap::before {
+    content: '';
+    position: absolute;
+    inset: -6px;
+    border-radius: 50%;
+    border: 1px solid rgba(201,167,77,0.2);
+    animation: ring-pulse 2.5s ease-in-out infinite 0.8s;
+  }
+  @keyframes ring-pulse {
+    0%, 100% { transform: scale(1); opacity: 0.4; }
+    50% { transform: scale(1.15); opacity: 0; }
+  }
+  .checkmark-svg {
+    width: 44px;
+    height: 44px;
+    stroke: var(--gold);
+    stroke-width: 2.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    fill: none;
+    stroke-dasharray: 60;
+    stroke-dashoffset: 60;
+    animation: draw-check 0.7s ease forwards 0.4s;
+  }
+  @keyframes draw-check { to { stroke-dashoffset: 0; } }
+
+  /* ---- HEADLINE ---- */
+  .eyebrow {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: 10px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--gold);
+    opacity: 0;
+    animation: risein 0.7s ease forwards 0.9s;
+    margin-bottom: 16px;
+  }
+  .main-title {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: clamp(28px, 6vw, 52px);
+    font-weight: 700;
+    line-height: 1.15;
+    color: var(--white);
+    opacity: 0;
+    animation: risein 0.8s ease forwards 1.1s;
+    margin-bottom: 12px;
+  }
+  .main-title span {
+    background: linear-gradient(135deg, var(--gold-light), var(--gold), var(--gold-dark));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .subtitle {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(18px, 3.5vw, 26px);
+    font-style: italic;
+    color: var(--muted);
+    opacity: 0;
+    animation: risein 0.8s ease forwards 1.3s;
+    margin-bottom: 40px;
+  }
+
+  /* ---- GOLD DIVIDER ---- */
+  .divider {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin: 0 auto 40px;
+    max-width: 320px;
+    opacity: 0;
+    animation: risein 0.7s ease forwards 1.5s;
+  }
+  .divider-line { flex: 1; height: 1px; background: linear-gradient(90deg, transparent, var(--gold), transparent); }
+  .divider-diamond {
+    width: 8px; height: 8px;
+    background: var(--gold);
+    transform: rotate(45deg);
+    flex-shrink: 0;
+  }
+
+  /* ---- INFO CARD ---- */
+  .info-card {
+    background: rgba(15,24,48,0.7);
+    border: 1px solid rgba(201,167,77,0.2);
+    border-radius: 20px;
+    padding: 32px 28px;
+    margin-bottom: 40px;
+    opacity: 0;
+    animation: risein 0.8s ease forwards 1.6s;
+    position: relative;
+    overflow: hidden;
+  }
+  .info-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  }
+  .info-card p {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(16px, 3vw, 20px);
+    color: var(--white);
+    line-height: 1.75;
+    opacity: 0.9;
+  }
+  .info-card strong { color: var(--gold); font-weight: 600; }
+
+  /* ---- STEPS ROW ---- */
+  .steps {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 16px;
+    margin-bottom: 44px;
+    opacity: 0;
+    animation: risein 0.8s ease forwards 1.8s;
+  }
+  .step {
+    background: rgba(10,16,32,0.8);
+    border: 1px solid rgba(201,167,77,0.15);
+    border-radius: 16px;
+    padding: 24px 18px;
+    transition: border-color 0.3s, transform 0.3s;
+  }
+  .step:hover { border-color: var(--gold); transform: translateY(-4px); }
+  .step-icon { font-size: 28px; margin-bottom: 10px; display: block; }
+  .step-num {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: 10px;
+    color: var(--gold);
+    letter-spacing: 3px;
+    margin-bottom: 8px;
+  }
+  .step-title {
+    font-family: 'Lato', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--white);
+    margin-bottom: 6px;
+  }
+  .step-desc {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 15px;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+
+  /* ---- SECTION LABEL ---- */
+  .section-label {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: 11px;
+    letter-spacing: 4px;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 28px;
+    opacity: 0;
+    animation: risein 0.6s ease forwards 2s;
+  }
+
+  /* ---- WHATSAPP CTA ---- */
+  .wa-section {
+    opacity: 0;
+    animation: risein 0.8s ease forwards 2.1s;
+    margin-bottom: 28px;
+  }
+  .wa-card {
+    background: linear-gradient(135deg, rgba(37,211,102,0.12) 0%, rgba(18,140,126,0.08) 100%);
+    border: 1px solid rgba(37,211,102,0.35);
+    border-radius: 20px;
+    padding: 32px 28px;
+    position: relative;
+    overflow: hidden;
+    transition: border-color 0.3s, transform 0.3s;
+  }
+  .wa-card:hover { border-color: var(--wa-green); transform: translateY(-3px); }
+  .wa-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--wa-green), transparent);
+  }
+  .wa-icon {
+    font-size: 48px;
+    display: block;
+    margin-bottom: 12px;
+    animation: bounce-wa 2s ease-in-out infinite 3s;
+  }
+  @keyframes bounce-wa {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-6px); }
+  }
+  .wa-title {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: clamp(16px, 3.5vw, 22px);
+    color: var(--white);
+    margin-bottom: 10px;
+  }
+  .wa-desc {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(15px, 2.5vw, 18px);
+    color: var(--muted);
+    font-style: italic;
+    line-height: 1.6;
+    margin-bottom: 24px;
+    max-width: 500px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .wa-perks {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+    margin-bottom: 24px;
+  }
+  .wa-perk {
+    background: rgba(37,211,102,0.1);
+    border: 1px solid rgba(37,211,102,0.25);
+    border-radius: 30px;
+    padding: 7px 16px;
+    font-family: 'Lato', sans-serif;
+    font-size: 12px;
+    color: #7DFFB3;
+    letter-spacing: 0.5px;
+  }
+  .btn-wa {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    background: linear-gradient(135deg, #25D366, #128C7E);
+    color: #fff;
+    text-decoration: none;
+    padding: 16px 36px;
+    border-radius: 50px;
+    font-family: 'Lato', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    transition: all 0.3s;
+    box-shadow: 0 8px 32px rgba(37,211,102,0.3);
+    position: relative;
+    overflow: hidden;
+  }
+  .btn-wa::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(255,255,255,0.2), transparent);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  .btn-wa:hover { transform: translateY(-3px); box-shadow: 0 14px 40px rgba(37,211,102,0.45); }
+  .btn-wa:hover::before { opacity: 1; }
+  .btn-wa svg { width: 22px; height: 22px; fill: #fff; flex-shrink: 0; }
+
+  /* ---- ZOOM SECTION ---- */
+  .zoom-section {
+    opacity: 0;
+    animation: risein 0.8s ease forwards 2.3s;
+    margin-bottom: 44px;
+  }
+  .zoom-card {
+    background: linear-gradient(135deg, rgba(11,92,255,0.12) 0%, rgba(74,143,255,0.06) 100%);
+    border: 1px solid rgba(11,92,255,0.35);
+    border-radius: 20px;
+    padding: 32px 28px;
+    position: relative;
+    overflow: hidden;
+    transition: border-color 0.3s, transform 0.3s;
+  }
+  .zoom-card:hover { border-color: var(--zoom-blue); transform: translateY(-3px); }
+  .zoom-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--zoom-blue), transparent);
+  }
+  .zoom-icon { font-size: 44px; display: block; margin-bottom: 12px; }
+  .zoom-title {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: clamp(15px, 3vw, 20px);
+    color: var(--white);
+    margin-bottom: 10px;
+  }
+  .zoom-desc {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(15px, 2.5vw, 18px);
+    color: var(--muted);
+    font-style: italic;
+    line-height: 1.6;
+    margin-bottom: 20px;
+    max-width: 520px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .zoom-why {
+    background: rgba(11,92,255,0.1);
+    border: 1px solid rgba(11,92,255,0.2);
+    border-radius: 12px;
+    padding: 16px 20px;
+    font-family: 'Lato', sans-serif;
+    font-size: 13px;
+    color: #A8BFFF;
+    line-height: 1.7;
+    margin-bottom: 22px;
+    text-align: left;
+  }
+  .zoom-why strong { color: #fff; display: block; margin-bottom: 4px; font-size: 12px; letter-spacing: 1px; text-transform: uppercase; }
+  .btn-zoom {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    background: linear-gradient(135deg, var(--zoom-blue), var(--zoom-light));
+    color: #fff;
+    text-decoration: none;
+    padding: 15px 32px;
+    border-radius: 50px;
+    font-family: 'Lato', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    transition: all 0.3s;
+    box-shadow: 0 8px 28px rgba(11,92,255,0.3);
+  }
+  .btn-zoom:hover { transform: translateY(-3px); box-shadow: 0 14px 40px rgba(11,92,255,0.45); }
+
+  /* ---- 21-DAY BANNER ---- */
+  .cycle-banner {
+    background: rgba(201,167,77,0.07);
+    border: 1px solid rgba(201,167,77,0.25);
+    border-radius: 16px;
+    padding: 24px 28px;
+    margin-bottom: 40px;
+    opacity: 0;
+    animation: risein 0.8s ease forwards 2.5s;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    text-align: left;
+  }
+  .cycle-icon { font-size: 40px; flex-shrink: 0; }
+  .cycle-text {}
+  .cycle-text strong {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: 13px;
+    color: var(--gold);
+    letter-spacing: 2px;
+    display: block;
+    margin-bottom: 6px;
+    text-transform: uppercase;
+  }
+  .cycle-text p {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 16px;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+  .cycle-text p span { color: var(--white); }
+
+  /* ---- CLOSING ---- */
+  .closing {
+    opacity: 0;
+    animation: risein 0.8s ease forwards 2.7s;
+  }
+  .closing-quote {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(18px, 3.5vw, 26px);
+    font-style: italic;
+    color: var(--gold-light);
+    line-height: 1.6;
+    margin-bottom: 20px;
+    position: relative;
+    padding: 0 20px;
+  }
+  .closing-quote::before, .closing-quote::after {
+    content: '"';
+    font-size: 60px;
+    color: rgba(201,167,77,0.2);
+    font-style: normal;
+    line-height: 0;
+    vertical-align: -0.3em;
+    font-family: Georgia, serif;
+  }
+  .closing-sig {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: 12px;
+    color: var(--gold);
+    letter-spacing: 3px;
+  }
+
+  /* ---- FOOTER ---- */
+  .footer {
+    margin-top: 48px;
+    padding-top: 24px;
+    border-top: 1px solid rgba(201,167,77,0.15);
+    font-family: 'Lato', sans-serif;
+    font-size: 12px;
+    color: rgba(200,192,176,0.5);
+    letter-spacing: 0.5px;
+    opacity: 0;
+    animation: risein 0.6s ease forwards 3s;
+  }
+
+  /* ---- SHARED ANIMATION ---- */
+  @keyframes risein {
+    from { opacity: 0; transform: translateY(22px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadein {
+    from { opacity: 0; transform: scale(0.7); }
+    to   { opacity: 1; transform: scale(1); }
+  }
+
+  /* ---- RESPONSIVE ---- */
+  @media (max-width: 520px) {
+    .cycle-banner { flex-direction: column; text-align: center; }
+    .steps { grid-template-columns: 1fr 1fr; }
+    .wa-perks { gap: 8px; }
+  }
+  @media (max-width: 360px) {
+    .steps { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Starfield -->
+<div class="starfield" id="stars"></div>
+<div class="glow-orb"></div>
+
+<div class="page">
+
+  <!-- Checkmark -->
+  <div class="checkmark-wrap">
+    <svg class="checkmark-svg" viewBox="0 0 24 24">
+      <polyline points="4,13 9,18 20,7"/>
+    </svg>
+  </div>
+
+  <!-- Headline -->
+  <p class="eyebrow">✦ Registration Confirmed ✦</p>
+  <h1 class="main-title">You're <span>In</span>,<br>Beautiful Soul 🙏</h1>
+  <p class="subtitle">Your journey to inner stillness begins on 6th April 2026</p>
+
+  <div class="divider">
+    <span class="divider-line"></span>
+    <span class="divider-diamond"></span>
+    <span class="divider-line"></span>
+  </div>
+
+  <!-- Info Card -->
+  <div class="info-card">
+    <p>
+      Get ready for a <strong>live meditation experience</strong> unlike anything you've felt before.
+      Magic Leo will go live on Zoom at <strong>10:30 PM Night IST</strong> on <strong>6th April 2026</strong> — a sacred space where collective energy creates profound transformation.
+    </p>
+  </div>
+
+  <!-- Steps -->
+  <div class="steps">
+    <div class="step">
+      <span class="step-icon">📲</span>
+      <div class="step-num">Step 01</div>
+      <div class="step-title">Join WhatsApp</div>
+      <p class="step-desc">Get session links & updates instantly</p>
+    </div>
+    <div class="step">
+      <span class="step-icon">💻</span>
+      <div class="step-num">Step 02</div>
+      <div class="step-title">Install Zoom</div>
+      <p class="step-desc">Download the free Zoom app on your device</p>
+    </div>
+    <div class="step">
+      <span class="step-icon">🌙</span>
+      <div class="step-num">Step 03</div>
+      <div class="step-title">Show Up at Night</div>
+      <p class="step-desc">Be ready at 10:30 PM Night IST on 6th April</p>
+    </div>
+    <div class="step">
+      <span class="step-icon">✨</span>
+      <div class="step-num">Step 04</div>
+      <div class="step-title">Transform</div>
+      <p class="step-desc">Experience 45 mins of deep hypnotic stillness</p>
+    </div>
+  </div>
+
+  <!-- 21-Day Cycle -->
+  <div class="cycle-banner">
+    <span class="cycle-icon">🔄</span>
+    <div class="cycle-text">
+      <strong>21-Day Meditation Cycles</strong>
+      <p>This is not a one-time event. Magic Leo runs <span>live meditation sessions every 21 days</span>, each building on the last. Staying in the WhatsApp community ensures you never miss the next cycle's Zoom link and updates.</p>
+    </div>
+  </div>
+
+  <!-- WhatsApp CTA -->
+  <p class="section-label">✦ Stay Connected ✦</p>
+
+  <div class="wa-section">
+    <div class="wa-card">
+      <span class="wa-icon">💬</span>
+      <h2 class="wa-title">Join the WhatsApp Community</h2>
+      <p class="wa-desc">
+        Your Zoom session link, reminders, and updates for every 21-day cycle will be shared here first. Don't miss out — join now and stay in the loop.
+      </p>
+      <div class="wa-perks">
+        <span class="wa-perk">📅 Session date reminders</span>
+        <span class="wa-perk">🔗 Direct Zoom join links</span>
+        <span class="wa-perk">🌙 Night session alerts</span>
+        <span class="wa-perk">🔄 Every 21-day cycle updates</span>
+        <span class="wa-perk">💫 Exclusive community support</span>
+      </div>
+      <a href="https://chat.whatsapp.com/FPSHEgFjxAfJ8dsInKAIft" target="_blank" rel="noopener" class="btn-wa">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+        </svg>
+        Join WhatsApp Community Now
+      </a>
+    </div>
+  </div>
+
+  <!-- Zoom CTA -->
+  <div class="zoom-section">
+    <div class="zoom-card">
+      <span class="zoom-icon">📹</span>
+      <h2 class="zoom-title">Install Zoom Before the Session</h2>
+      <p class="zoom-desc">
+        The live meditation happens on <strong style="color:var(--white)">Zoom</strong>. Make sure you have the app installed and ready on your phone or computer before 6th April Night.
+      </p>
+      <div class="zoom-why">
+        <strong>⚡ Why Zoom?</strong>
+        Magic Leo hosts live, interactive sessions where your energy matters. Zoom allows real-time collective presence — no recordings can replicate the live group field created when everyone shows up together at 10:30 PM Night IST.
+      </div>
+      <a href="https://zoom.us/download" target="_blank" rel="noopener" class="btn-zoom">
+        <span>📥</span> Download Zoom Free
+      </a>
+    </div>
+  </div>
+
+  <!-- Closing Quote -->
+  <div class="closing">
+    <p class="closing-quote">The night you join us, something inside you will shift forever.</p>
+    <p class="closing-sig">— Magic Leo</p>
+  </div>
+
+  <div class="footer">
+    © 2026 Magic Leo Meditation &nbsp;·&nbsp; All sessions on Zoom &nbsp;·&nbsp; 10:30 PM Night IST &nbsp;·&nbsp; Every 21 Days
+  </div>
+
+</div>
+
+<script>
+  // Generate starfield
+  const container = document.getElementById('stars');
+  for (let i = 0; i < 120; i++) {
+    const s = document.createElement('div');
+    s.className = 'star';
+    const size = Math.random() * 2.5 + 0.5;
+    s.style.cssText = `
+      width:${size}px; height:${size}px;
+      top:${Math.random()*100}%;
+      left:${Math.random()*100}%;
+      --dur:${2+Math.random()*4}s;
+      --delay:${Math.random()*5}s;
+    `;
+    container.appendChild(s);
+  }
+</script>
+</body>
+</html>
